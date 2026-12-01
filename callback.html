@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bronz TikTok OAuth Callback</title>
+<style>
+  body{background:#15140f;color:#efece4;font-family:system-ui,-apple-system,sans-serif;margin:0;padding:48px 20px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  h1{font-size:1.3rem;margin:0 0 20px;}
+  .box{background:#1d1c16;border:1px solid #34321f;border-radius:10px;padding:18px;word-break:break-all;font-family:monospace;font-size:0.95rem;}
+  .label{color:#a8a498;font-size:0.8rem;margin:0 0 6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TikTok authorized this app. Copy the code below:</h1>
+  <p class="label">code</p>
+  <div class="box" id="code">(reading...)</div>
+  <p class="label" style="margin-top:18px">state</p>
+  <div class="box" id="state">(reading...)</div>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  document.getElementById('code').textContent = p.get('code') || '(none)';
+  document.getElementById('state').textContent = p.get('state') || '(none)';
+</script>
+</body>
+</html>
